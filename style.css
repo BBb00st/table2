@@ -1,0 +1,88 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+header h1 {
+    padding: 20px 0;
+}
+
+.container {
+    max-width: 1200px; /* Обмеження ширини за умовою */
+    margin: 0 auto;
+    font-size: 0; /* Щоб прибрати пробіли між inline-block */
+}
+
+.step-block {
+    display: inline-block;
+    width: 50%;
+    height: 45vh; /* Висота у vh за умовою */
+    vertical-align: top;
+    font-size: 16px; /* Повертаємо розмір шрифту */
+    text-align: left;
+    padding: 30px;
+    border: 1px solid #f08080; /* Світло-червона рамка */
+}
+
+/* Прибираємо подвійні межі за допомогою nth-child */
+.step-block:nth-child(2),
+.step-block:nth-child(4) {
+    border-left: none;
+}
+
+.step-block:nth-child(3),
+.step-block:nth-child(4) {
+    border-top: none;
+}
+
+/* Стилізація заголовків та чисел */
+h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+h2 span {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border: 1px solid red;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    margin-right: 15px;
+    color: red;
+    flex-shrink: 0;
+}
+
+/* Стилізація списку */
+ul {
+    list-style: none;
+    padding-left: 45px; /* Щоб текст був на одному рівні з заголовком (рис. 4) */
+}
+
+li {
+    position: relative;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Заміна маркерів на тире через ::before */
+li::before {
+    content: "- ";
+    position: absolute;
+    left: -15px;
+}
+
+/* Кожен парний елемент списку червоний */
+li:nth-child(even) {
+    color: red;
+}
